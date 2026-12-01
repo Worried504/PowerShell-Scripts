@@ -1,4 +1,3 @@
-
 <#
 .SYNOPSIS
     Checks the runtime status of Windows Credential Guard and the Block NTLMv1 SSO registry setting.
