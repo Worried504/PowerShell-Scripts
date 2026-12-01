@@ -25,34 +25,6 @@
     Returns exit code 0 on success and 1 on failure.
 #>
 
-
-<#
-.SYNOPSIS
-    Enables or disables Remote Desktop on a Windows computer.
-
-.DESCRIPTION
-    Configures Windows Remote Desktop through registry settings
-    and Windows Defender Firewall rules.
-
-    When enabled:
-        - Enables Remote Desktop connections.
-        - Enforces Network Level Authentication (NLA).
-        - Enables Remote Desktop firewall rules.
-
-    When disabled:
-        - Disables Remote Desktop connections.
-        - Disables Remote Desktop firewall rules.
-
-.PARAMETER Enable
-    Boolean value specifying whether Remote Desktop should
-    be enabled ($true) or disabled ($false).
-
-.NOTES
-    Designed for SCCM deployment.
-    Requires administrative privileges.
-    Returns exit code 0 on success and 1 on failure.
-#>
-
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
