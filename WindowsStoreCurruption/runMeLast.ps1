@@ -1,3 +1,12 @@
+REM ============================================================================
+REM PURPOSE:
+REM Completes the Windows Update component recovery procedure by restoring
+REM Windows Update-related services and restarting the required components.
+REM
+REM USAGE:
+REM Run as Administrator after runMeSecond completes successfully.
+REM ============================================================================
+
 @ECHO OFF
 
 echo Turning off services
