@@ -1,5 +1,25 @@
- # Purpose:  Clean up Patches can't be measured
-# Date:     06/20/2025
+<#
+.SYNOPSIS
+    Repairs SCCM "Patches Can't Be Measured" issues.
+
+.DESCRIPTION
+    Performs cleanup and resets Windows Update components to help
+    resolve SCCM software update scanning and compliance issues.
+
+    Operations include:
+        - Clears the SCCM client cache.
+        - Clears the Windows temporary directory.
+        - Removes local Group Policy data.
+        - Stops the Windows Update service.
+        - Removes the SoftwareDistribution folder.
+        - Restarts the Windows Update service.
+        - Triggers SCCM machine assignment and policy retrieval.
+        - Initiates software update scanning and deployment evaluation.
+
+.NOTES
+    Designed for execution through SCCM.
+    Requires administrative privileges.
+#>
 
 function waitForService ($value) {
     While ($value -ne "Stopped") { Start-Sleep -s 2 }
