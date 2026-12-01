@@ -7,54 +7,6 @@
     for applications matching the supplied application name.
 
     Retrieves the registered uninstall command and executes it to
-    remove the matching application.
-
-    Supports:
-        - MSI and EXE-based uninstall commands.
-        - Application name matching.
-        - Excluding specified applications.
-        - Stopping associated processes before removal.
-        - Optional debugging output.
-
-    Designed for targeted application removal through SCCM when
-    applications are missing or incorrectly displayed in
-    Windows Apps & Features.
-
-.PARAMETER appName
-    Application name or partial name used to identify the
-    installed application in the registry.
-
-.PARAMETER enableDebug
-    Enables additional output showing application names,
-    versions, and uninstall commands.
-
-.PARAMETER excludeApp
-    Excludes applications matching the specified name.
-
-.PARAMETER cProcess
-    Optional array of process names to stop before uninstalling.
-
-.PARAMETER myArgs
-    Additional arguments passed to the uninstall command.
-
-.NOTES
-    Requires administrative privileges.
-    Designed for SCCM deployment.
-
-    Uses registry uninstall entries to locate applications.
-    Does not directly remove application files or registry entries.
-#>
-
-
-<#
-.SYNOPSIS
-    Removes targeted applications using Windows Uninstall registry entries.
-
-.DESCRIPTION
-    Searches the 32-bit and 64-bit Windows Uninstall registry locations
-    for applications matching the supplied application name.
-
-    Retrieves the registered uninstall command and executes it to
     remove matching applications.
 
     Supports:
