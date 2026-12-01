@@ -1,23 +1,22 @@
-<#
+#<#
 .SYNOPSIS
-    Clear up folders for SCCM with checks.
+    Creates a weekly SYSTEM scheduled task and removes AdminConsoleSetup contents when the folder exceeds 5 GB.
 
 .DESCRIPTION
-    Create a task that checks weekly for folder bloat and remove it..
-
-.PARAMETER RegistrySettings
-    -None.
-
-.EXAMPLE
-    .\cleanSCCMFolders.ps1
-    Copy the script to c:\scripts\.
+    Checks for a scheduled task named "Weekly SCCM Cleanup". If the task does
+    not exist, registers it to run weekly on Friday at 11:00 PM as SYSTEM.
+    The script then measures the ConfigMgr AdminConsoleSetup folder and
+    deletes its contents when the folder exceeds the configured 5 GB threshold.
 
 .NOTES
-    Author: Sean Richards
-    Date: 02/09/2026
-    Requires: Administrative privileges
-    Last Updated: 03/10/2026
+    Requires administrative privileges.
+    The scheduled task is configured to run C:\scripts\cleanSCCMFolders.ps1,
+    which does not match this repository filename. Confirm the deployed script
+    path before using the scheduled task.
+    Deletion is recursive and permanent. The script does not prompt before
+    removing the folder contents.
 #>
+
 #Variables
 $sourceDir = "C:\scripts"
 $log = $null
