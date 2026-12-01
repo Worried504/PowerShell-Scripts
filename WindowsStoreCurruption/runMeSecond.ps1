@@ -1,3 +1,13 @@
+REM ============================================================================
+REM PURPOSE:
+REM Performs the next stage of Windows Update component recovery.
+REM Resets Windows Update-related components and addresses damaged or
+REM corrupted update cache data.
+REM
+REM USAGE:
+REM Run as Administrator after runMeFirst completes successfully.
+REM ============================================================================
+
 REM Corrupted Store fix
 @ECHO OFF
 
