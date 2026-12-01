@@ -1,21 +1,17 @@
-<#
+#<#
 .SYNOPSIS
-    Resets Windows Update cryptographic components.
+    Attempts to reset selected Windows Update services and the Catroot2 folder.
 
 .DESCRIPTION
-    Stops the Windows Update-related services, renames the
-    Catroot2 folder to force its recreation, and restarts
-    the services.
-
-    Services affected:
-        - BITS
-        - Windows Update
-        - Application Identity
-        - Cryptographic Services
+    Stops BITS, Windows Update, Application Identity, and Cryptographic Services,
+    attempts to rename the Catroot2 folder, and then restarts those services.
 
 .NOTES
-    Designed for SCCM deployment.
     Requires administrative privileges.
+    REVIEW REQUIRED: The Catroot2 rename commands use CMD-style %systemroot%
+    environment-variable syntax, which is not expanded by PowerShell. The
+    current rename commands therefore need correction before this script
+    can reliably perform the intended folder reset.
 #>
 
 $serviceName = @( 'bits', 'wuauserv', 'appidsvc', 'cryptsvc' )
