@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Attempts to reset selected Windows Update services and the Catroot2 folder.
 
