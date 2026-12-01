@@ -1,3 +1,13 @@
+REM ============================================================================
+REM PURPOSE:
+REM Performs the initial Windows Update component recovery procedure.
+REM Stops Windows Update-related services and prepares the system for
+REM subsequent repair operations.
+REM
+REM USAGE:
+REM Run as Administrator before proceeding to runMeSecond.
+REM ============================================================================
+
 net stop wuauserv
 net stop cryptSvc
 net stop bits
