@@ -1,9 +1,21 @@
-<#
+#<#
 .SYNOPSIS
-    PowerShell create short cuts script
+    Creates or removes a shortcut on the Public Desktop.
 
 .DESCRIPTION
-    Leverage PowerShell to script shortcuts for applications / SCCM deployments
+    Uses configurable target, arguments, shortcut name, and icon settings to
+    create a Windows shortcut in the Public Desktop folder. Copies the
+    configured icon to the Public Pictures folder. When Uninstall is true,
+    removes the shortcut and copied icon instead.
+
+.PARAMETER uninstall
+    When true, removes the configured shortcut and icon. Defaults to false,
+    which creates the shortcut.
+
+.NOTES
+    Requires the Windows Script Host WScript.Shell COM object.
+    Configure the icon source path, target executable, arguments, shortcut
+    name, and destination paths in the script before use.
 #>
 
 # Ability to remove the shortcut
