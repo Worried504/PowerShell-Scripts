@@ -1,3 +1,12 @@
+<#
+.SYNOPSIS
+    Older SCCM clean up script.  Its used for clearing out stuck pieces of the SCCM client.
+.DESCRIPTION
+    I use this in multiple scripts to let me know the script is processing.
+.NOTES
+    Older script used to clean up SCCM and its folders.
+#>
+
 Try { Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force -ErrorAction Stop } Catch {}
 
 # Stop Services
