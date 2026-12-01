@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Runs SFC and DISM repairs and adjusts the Application event log size for a Windows Server 2016 patch-reversion issue.
 
