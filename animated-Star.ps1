@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Displays a continuously animated status indicator in the PowerShell console.
 
