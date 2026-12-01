@@ -1,38 +1,35 @@
-<#
+#<#
 .SYNOPSIS
-    Checks Windows patch installation status and system uptime.
+    Checks recent Windows hotfix installation and reboot status on local or remote computers.
 
 .DESCRIPTION
-    Checks one or more Windows computers for recently installed
-    hotfixes and determines whether the system has rebooted within
-    the configured uptime threshold.
-
-    Supports checking:
-        - The local computer.
-        - A specified remote computer.
-        - Multiple computers listed in hostnames.txt.
-
-    Optionally displays detailed hotfix information for debugging.
+    Retrieves installed hotfixes and system last-boot time for the local computer,
+    a specified remote computer, or computers listed in .\hostnames.txt.
+    Reports whether a hotfix was installed on the date calculated from PatchDate
+    and whether the computer has rebooted within the configured uptime threshold.
 
 .PARAMETER debug
-    Displays detailed information about recently installed hotfixes.
+    Displays details for hotfixes that match the patch-date filter.
 
 .PARAMETER patchDate
-    Number of days relative to the current date used to determine
-    which hotfixes are considered recently installed.
+    Number of days offset from today used to filter hotfix installation dates.
     Defaults to 0 (today).
 
 .PARAMETER localHost
-    Checks the local computer instead of a remote computer or list.
+    Checks the local computer.
 
 .PARAMETER remoteHost
     Specifies a remote computer to check.
 
-.NOTES
-    Requires appropriate permissions to query remote computers.
-    Uses Get-HotFix and CIM to retrieve system information.
-#>
+.PARAMETER uptimeHours
+    Uptime threshold, in hours, used to determine whether the computer has
+    rebooted recently. Valid range: 1 through 72. Defaults to 4.
 
+.NOTES
+    Remote checks require appropriate permissions and remote management access.
+    When neither LocalHost nor RemoteHost is supplied, the script reads
+    .\hostnames.txt from the current working directory.
+#>
 
 # Setting Parameters
 param(
