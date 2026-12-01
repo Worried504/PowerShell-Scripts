@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Checks recent Windows hotfix installation and reboot status on local or remote computers.
 
