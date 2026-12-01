@@ -1,10 +1,16 @@
-<#
+#<#
 .SYNOPSIS
-    SCCM agent clean up cert.
+    Removes certificates from the local Configuration Manager SMS certificate store and restarts the client service.
+
 .DESCRIPTION
-    Removed the Agent certs from the machine.
+    Deletes the certificate entries found under the local machine SMS
+    certificate store, then stops and starts the CcmExec service.
+
 .NOTES
-    SCCM has a habit of breaking due to bad certs.  This script removes those certs and restarts the agent service.
+    Requires administrative privileges.
+    This removes all certificates in the targeted SMS certificate store,
+    not an individually selected certificate. Use only when intentionally
+    resetting the local Configuration Manager client certificates.
 #>
 
 Get-ChildItem -Path HKLM:\SOFTWARE\Microsoft\SystemCertificates\SMS\Certificates -Recurse -ErrorAction SilentlyContinue | Remove-Item
