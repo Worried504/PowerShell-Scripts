@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Installs, uninstalls, repairs, or performs remote installation tasks for the Configuration Manager client.
 
