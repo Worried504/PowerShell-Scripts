@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Creates a weekly SYSTEM scheduled task and removes AdminConsoleSetup contents when the folder exceeds 5 GB.
 
