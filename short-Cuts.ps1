@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Creates or removes a shortcut on the Public Desktop.
 
