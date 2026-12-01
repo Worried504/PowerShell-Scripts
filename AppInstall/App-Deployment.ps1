@@ -1,4 +1,21 @@
+<#
+.SYNOPSIS
+    Installs up to three applications using commands and arguments defined in a configuration file.
 
+.DESCRIPTION
+    Reads application installation settings from config.ini and executes up to three
+    installer commands. Supports MSI and executable installers, optional popup
+    messages, and debug output.
+
+.PARAMETER debug
+    Enables debug output displaying the configuration values and application
+    installation commands.
+
+.NOTES
+    Requires config.ini in the working directory.
+    Requires Windows Forms for popup functionality.
+    Popup messages are interactive and may not be suitable for unattended SCCM deployments.
+#>
 Homepage
 Primary navigation
 Project
