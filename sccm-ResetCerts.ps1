@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Removes certificates from the local Configuration Manager SMS certificate store and restarts the client service.
 
