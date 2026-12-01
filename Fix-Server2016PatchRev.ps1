@@ -1,17 +1,23 @@
-<#
+#<#
 .SYNOPSIS
-    Repairs a Windows Server 2016 patch-reversion issue by adjusting the Application event log size and running SFC and DISM health repairs.
+    Runs SFC and DISM repairs and adjusts the Application event log size for a Windows Server 2016 patch-reversion issue.
 
 .DESCRIPTION
-    Updates the Application event log MaxSize registry value to 1,400,000 KB, runs System File Checker, and executes DISM RestoreHealth.
+    Checks for the Application event log MaxSize registry value and, when that
+    value exists, replaces it with a DWORD value of 1,400,000. Then runs
+    System File Checker (SFC /scannow) and DISM RestoreHealth against the
+    online Windows image.
 
 .PARAMETER reboot
-    Set to 1 to immediately reboot the computer after the repair operations complete. Defaults to 0 (no reboot).
+    Set to a nonzero value to immediately restart the computer after the repair
+    commands finish. Defaults to 0 (no restart).
 
 .NOTES
-    Run with administrative privileges.
-    DISM uses the online Windows image and may require access to a valid repair source.
-    A reboot is immediate when requested.
+    Requires administrative privileges.
+    DISM may require access to a valid repair source.
+    The script does not inspect the SFC or DISM exit codes.
+    The registry value is only changed when MaxSize already exists.
+    A requested restart is immediate.
 #>
 
 param ($reboot = 0)
