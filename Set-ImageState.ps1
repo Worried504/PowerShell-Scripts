@@ -7,37 +7,6 @@
     verify that a computer has reached the expected post-imaging
     configuration.
 
-    Updates existing registry values when they do not match
-    the required state.
-
-    Registry settings checked:
-        - Windows Setup generalize pass
-        - Windows Setup specialize pass
-        - Windows ImageState
-        - SCCM ProvisioningMode
-
-    Registry keys are not created if their parent paths do not exist.
-
-.NOTES
-    Author:         Sean Richards
-    Date:           02-03-2026
-    Requires:       Administrative privileges
-    Last Updated:   02/03/2026
-
-    Designed for SCCM deployment.
-    Logs changes to C:\Temp\Image-State.log.
-#>
-
-
-<#
-.SYNOPSIS
-    Validates and corrects registry settings on post-imaging SCCM clients.
-
-.DESCRIPTION
-    Checks specific Windows Setup and SCCM registry values to
-    verify that a computer has reached the expected post-imaging
-    configuration.
-
     Updates existing registry values or creates missing values
     when their parent registry paths exist.
 
