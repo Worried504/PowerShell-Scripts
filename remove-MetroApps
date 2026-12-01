@@ -1,0 +1,20 @@
+<#
+.SYNOPSIS
+    Remove unwanted Microsoft metro apps.
+.DESCRIPTION
+    Removed the Metro apps from Windows 11 22H2+ machines.  This is not an exhaustive list.
+.NOTES
+    Author: Sean Richards
+    Date: 06-19-2025
+    Requires: Administrative privileges
+    Last Updated: 01/01/2026
+#>
+$metroApps = @('Copilot', 'Windows.Photos', 'Windows.Search', 'WindowsCamera', 'WindowsAlarms', 
+                'WindowsSoundRecorder', 'Windows.DevHome', 'BingWeather', 'MicrosoftOfficeHub', 
+                'WindowsFeedbackHub', 'ZuneMusic', 'ZuneVideo', 'YourPhone', 'GamingApp', 'MixedReality.Portal', 
+                'BingNews', 'WindowsMaps', 'Todos', 'Microsoft.People', 'Clipchamp', 'PowerAutomateDesktop', 
+                'Getstarted', 'XboxGamingOverlay', 'QuickAssist', '549981C3F5F10', 'OneDrive', , 
+                'BingSearch', 'GameAssist', 'Xbox.TCUI', 'XboxIdentityProvider', 'MicrosoftSolitaireCollection', 
+                'XboxSpeechToTextOverlay', 'windowscommunicationsapps')
+    
+foreach ($app in $metroApps) { Get-AppxPackage -AllUsers "*$app*" | Remove-AppxPackage -AllUsers }
