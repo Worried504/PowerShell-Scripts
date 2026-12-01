@@ -1,29 +1,41 @@
-<#
+#<#
 .SYNOPSIS
-    Install, Uninstall, or Repair the SCCM agent.
+    Installs, uninstalls, repairs, or performs remote installation tasks for the Configuration Manager client.
+
 .DESCRIPTION
-    This script provides switches to manage the SCCM agent lifecycle.
+    Provides local Install, Uninstall, and Repair operations, plus RemoteInstall
+    and RemoteRepair workflows. Repair removes the existing client, clears
+    selected BITS data, runs an external WMI repair batch file, and reinstalls
+    the client. Installation settings such as site code, management point,
+    site server, DNS suffix, and source folder are configured in the script.
+
 .PARAMETER Install
-    Performs a fresh installation.
+    Performs a local client installation after connectivity checks.
+
 .PARAMETER Uninstall
-    Removes the SCCM agent and cleans up directories.
-.PARAMETER Reinstall
-    Performs an uninstall followed by an install.
+    Runs the configured client cleanup utility and removes selected client
+    folders and SMS certificates.
+
 .PARAMETER Repair
-    Performs a reinstall with additional WMI and BITS cleanup efforts.
-.EXAMPLE
-    .\Manage-SCCMClient.ps1 -Install
-	.\Manage-SCCMClient.ps1 -Repair
-	.\Manage-SCCMClient.ps1 -Uninstall
-	.\Manage-SCCMClient.ps1 -RemoteInstall
-	.\Manage-SCCMClient.ps1 -RemoteRepair
-	.\Manage-SCCMClient.ps1
+    Removes the existing client, performs BITS and WMI cleanup, and reinstalls
+    the client.
+
+.PARAMETER RemoteInstall
+    Runs the configured remote/CMG installation command file after clearing
+    SMS certificates.
+
+.PARAMETER RemoteRepair
+    Performs cleanup and BITS/WMI repair, then runs the configured remote
+    installation command file.
+
 .NOTES
-    Author: Sean Richards
-    Date: 06-19-2025
-    Requires: Administrative privileges
-    Last Updated: 09/22/2026
-	Version: 2.3.5
+    Requires administrative privileges and environment-specific configuration.
+    External files are expected under the configured local source directory,
+    including ccmclean.exe, sccmWMIFix.bat, ccmsetup.exe, and install_cmg.cmd
+    as applicable.
+    Local Install and Repair connectivity checks can prompt with Read-Host;
+    these workflows are not fully unattended as currently written.
+    Select one operation switch per invocation.
 #>
 
 Param (
