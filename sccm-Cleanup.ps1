@@ -1,10 +1,19 @@
-<#
+#<#
 .SYNOPSIS
-    Older SCCM clean up script.  Its used for clearing out stuck pieces of the SCCM client.
+    Performs a full removal of the local SCCM client and its associated components.
+
 .DESCRIPTION
-    I use this in multiple scripts to let me know the script is processing.
+    Stops SCCM client-related services, removes the SCCM and SMS WMI namespaces,
+    deletes related service and client registry entries, and removes the client
+    directories and associated files from the Windows directory.
+
 .NOTES
-    Older script used to clean up SCCM and its folders.
+    DESTRUCTIVE: This is a broad SCCM client cleanup operation, not a routine
+    client repair. It removes client registration, WMI data, registry entries,
+    services, cache, and files.
+    Requires administrative privileges. Reinstall or otherwise restore the
+    Configuration Manager client after cleanup as appropriate.
+    Review the hard-coded targets and test before use.
 #>
 
 Try { Set-ExecutionPolicy -ExecutionPolicy Bypass -Scope Process -Force -ErrorAction Stop } Catch {}
