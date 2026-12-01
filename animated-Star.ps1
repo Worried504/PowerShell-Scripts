@@ -1,12 +1,17 @@
-<#
+#<#
 .SYNOPSIS
-    Powershell animated star
+    Displays a continuously animated status indicator in the PowerShell console.
 
 .DESCRIPTION
-    I use this in multiple scripts to let me know the script is processing.
+    Repeatedly cycles through a four-character spinner beside a configurable
+    status message. The animation overwrites the same console position to
+    create a simple processing indicator.
 
 .NOTES
-    Throw back to 1990's and early 2000 progress bars and animations.
+    Runs continuously until interrupted, typically with Ctrl+C.
+    Requires an interactive console that supports RawUI cursor positioning.
+    This is a standalone demonstration utility; it does not expose a function
+    for direct dot-sourcing by other scripts.
 #>
 
 $message = "Installing!  "
