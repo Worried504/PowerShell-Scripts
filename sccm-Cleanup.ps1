@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Performs a full removal of the local SCCM client and its associated components.
 
