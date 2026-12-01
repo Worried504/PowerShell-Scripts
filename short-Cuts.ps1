@@ -1,6 +1,10 @@
- # Template script for creating shortcuts
-# Author:  Sean Richards
-# Date:  12/20/2023
+<#
+.SYNOPSIS
+    PowerShell create short cuts script
+
+.DESCRIPTION
+    Leverage PowerShell to script shortcuts for applications / SCCM deployments
+#>
 
 # Ability to remove the shortcut
 param ($uninstall = $false)
