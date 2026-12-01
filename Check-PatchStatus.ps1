@@ -33,8 +33,16 @@
     Uses Get-HotFix and CIM to retrieve system information.
 #>
 
+
 # Setting Parameters
-param($debug = $false, $patchDate = 0, $localHost = $false, $remoteHost = $null)
+param(
+    [bool]$debug = $false,
+    [int]$patchDate = 0,
+    [bool]$localHost = $false,
+    $remoteHost = $null,
+    [ValidateRange(1, 72)]
+    [int]$uptimeHours = 4
+)
 
 # Variables
 $machines = $null
@@ -43,54 +51,68 @@ $status = $null
 function Test-UptimeThreshold {
     [CmdletBinding()]
     [OutputType([bool])]
+    param (
+        [Parameter(Mandatory = $true)]
+        [string]$ComputerName,
 
-	Param (
-	        [ValidateRange(1, 72)]
-        	[int] $Hours = 4
-		)
+        [ValidateRange(1, 72)]
+        [int]$Hours = 4
+    )
 
-	# Get the last boot time via CIM (fast and works on modern Windows)
-	$bootTime = (Get-CimInstance Win32_OperatingSystem).LastBootUpTime
+    # Get boot time from the target computer
+    if ($ComputerName -eq $env:COMPUTERNAME) {
+        $bootTime = (Get-CimInstance -ClassName Win32_OperatingSystem -ErrorAction Stop).LastBootUpTime
+    }
+    else {
+        $bootTime = (Get-CimInstance -ClassName Win32_OperatingSystem -ComputerName $ComputerName -ErrorAction Stop).LastBootUpTime
+    }
 
-	# Calculate the elapsed time since boot
-	$uptime   = (Get-Date) - $bootTime
+    # Calculate elapsed time since boot
+    $uptime = (Get-Date) - $bootTime
 
-	# Compare against 4 hours (4 * 60 minutes)
-	return $uptime.TotalHours -lt $hours
+    # Compare against configured threshold
+    return ($uptime.TotalHours -lt $Hours)
 }
-
 
 if ($localHost -eq $true) {
-    $machines = $env:COMPUTERNAME.ToString()
-    $status = "$machines "
+    $machines = $env:COMPUTERNAME
 }
-elseif ($null -ne $remoteHost) { $machines = $remoteHost }
+elseif ($null -ne $remoteHost) {
+    $machines = $remoteHost
+}
 else {
     # Set the path to your list of machines
     $machineListPath = ".\hostnames.txt"
     $machines = Get-Content -Path $machineListPath
 }
 
-# Look for any patches installed today
-$pDate = (Get-Date).date.AddDays($patchDate)
+# Look for patches installed relative to the current date
+$pDate = (Get-Date).Date.AddDays($patchDate)
 
 foreach ($machine in $machines) {
     try {
-        # Get all hotfixes from the remote machine
+        # Initialize status for each machine
+        $status = "$machine "
+
+        # Get all hotfixes from the target machine
         $hotfixes = Get-HotFix -ComputerName $machine -ErrorAction Stop
 
-        # Check if any hotfix was installed in the last 4 hours
+        # Check for recently installed hotfixes
         $recentHotfixes = $hotfixes | Where-Object { $_.InstalledOn -ge $pDate }
-        
+
         if ($recentHotfixes) {
-            $status += "$machine has been patched, "
-            if($debug) { $recentHotfixes | Format-Table HotFixID, Description, InstalledOn -AutoSize }
-        } else {
-            $status += "$machine, no patches installed, "
+            $status += "has been patched, "
+
+            if ($debug) {
+                $recentHotfixes | Format-Table HotFixID, Description, InstalledOn -AutoSize
+            }
+        }
+        else {
+            $status += "no patches installed, "
         }
 
-        # Check for boot time
-        switch (Test-UptimeThreshold) {
+        # Check uptime on the target machine
+        switch (Test-UptimeThreshold -ComputerName $machine -Hours $uptimeHours) {
             $true  { $status += "and rebooted!" }
             $false { $status += "and not rebooted!" }
         }
@@ -99,6 +121,9 @@ foreach ($machine in $machines) {
         Write-Host "Failed to check $machine : $_"
     }
 
+    Write-Output $status
+    $status = $null
+}
     Write-output $status
     $status = $null
 }
