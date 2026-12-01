@@ -1,4 +1,4 @@
-#<#
+<#
 .SYNOPSIS
     Enables or disables the Windows Update and Windows Modules Installer services.
 
