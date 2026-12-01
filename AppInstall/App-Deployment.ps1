@@ -16,63 +16,6 @@
     Requires Windows Forms for popup functionality.
     Popup messages are interactive and may not be suitable for unattended SCCM deployments.
 #>
-Homepage
-Primary navigation
-Project
-
-    A
-    AppInstall
-
-Pinned
-
-    Members
-    Work items 0
-    Branches
-    Merge requests 0
-    Pipelines
-
-Browse all features
-
-    Manage
-    Plan
-    AI
-    Code
-    Build
-    Secure
-    Deploy
-    Operate
-    Monitor
-    Analyze
-    Observe
-    Settings
-
-Upgrade subscription
-Help
-Collapse sidebar
-
-    avatarPowerShell
-    AppInstall
-
-Files
-f
-
-    READ‎ME.md‎
-    appInst‎all.ps1‎
-    confi‎g.ini‎
-    conf‎ig.md‎
-
-    AppInstall
-    appInstall.ps1
-
-appInstall.ps1
-Sean Richards's avatar
-Upload New File
-
-Most recent commit.
-Sean Richards authored Jun 10, 2025
-e8557187
-appInstall.ps1
-2.97 KiB
 
 param ($debug = $False)
 
