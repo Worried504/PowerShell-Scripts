@@ -14,22 +14,9 @@ Clone the repository:
 git clone https://github.com/Worried504/PowerShell-Scripts.git
 cd PowerShell-Scripts
 ```
+Or you can click the `Green` code button.  Click download `zip`.
 
-Update an existing local copy:
-
-```powershell
-git pull origin main
-```
-
-After making local changes, review and publish them:
-
-```powershell
-git status
-git diff
-git add .
-git commit -m "Describe the changes"
-git push origin main
-```
+---
 
 ## Script index
 
@@ -108,13 +95,3 @@ Reference: [Microsoft — Additional resources for Windows Update](https://learn
 - **Environment-specific configuration:** Update site codes, management points, paths, server names, package IDs, and external dependencies for your environment. Do not assume the repository defaults are production-ready.
 - **Secrets:** Never commit passwords, product keys, tokens, private keys, or other credentials.
 - **File extensions:** The Windows Update recovery files use batch syntax despite their `.ps1` names; `remove-MetroApps` is PowerShell despite having no extension. Use the appropriate interpreter.
-
-## Maintaining the repository
-
-When adding or changing a script:
-
-1. Add or update accurate comment-based help (`.SYNOPSIS`, `.DESCRIPTION`, parameters, examples, and notes where useful).
-2. Test in a suitable non-production environment.
-3. Review the change with `git diff`.
-4. Check for accidental secrets and environment-specific values.
-5. Update this index when a script is added, removed, or materially changes.
