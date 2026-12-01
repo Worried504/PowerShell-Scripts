@@ -1,7 +1,10 @@
-# Powershell script "Security patching"
-# Date: 08/15/2023
-# Purpose:  Turn services on and off
-# Switches: "on" or "off" to turn services on / off.  Switches are required "-state"
+<#
+.SYNOPSIS
+    PowerShell start Windows update services.
+.DESCRIPTION
+    Sometimes bad things happen.  Sometimes that includes group policy and a stuck reversal of 
+	said policy.  This script will turn windows update services back on or off.
+#>
 
 # Required parameter
 Param([string]$state = "")
