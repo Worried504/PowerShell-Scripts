@@ -135,7 +135,7 @@ if ($debug -eq $true) {
 }
 
 # Program 2
-if ($null -ne $prog2l.Value) { installMe -app $prog2 -appArgs $arg2 -msi $msi2 }
+if ($null -ne $prog2.Value) { installMe -app $prog2 -appArgs $arg2 -msi $msi2 }
 
 if ($debug -eq $true) {
     Write-Output "app: $prog2, appArgs: $arg2, MSI: $msi2"
