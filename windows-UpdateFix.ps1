@@ -1,9 +1,22 @@
-<#
+#<#
 .SYNOPSIS
-    PowerShell start Windows update services.
+    Enables or disables the Windows Update and Windows Modules Installer services.
+
 .DESCRIPTION
-    Sometimes bad things happen.  Sometimes that includes group policy and a stuck reversal of 
-	said policy.  This script will turn windows update services back on or off.
+    Changes the startup type and running state of the TrustedInstaller and
+    wuauserv services. The On state sets both services to Automatic and starts
+    them. The Off state stops both services and sets their startup type to
+    Disabled.
+
+.PARAMETER State
+    Specify "on" to enable and start both services, or "off" to stop and
+    disable them. The script currently does not validate the supplied value;
+    any non-empty value other than "on" follows the Off path.
+
+.NOTES
+    Requires administrative privileges.
+    Disabling TrustedInstaller and Windows Update can interfere with servicing
+    and patch installation. Restore the services when maintenance is complete.
 #>
 
 # Required parameter
