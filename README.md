@@ -69,7 +69,7 @@ Run the three files in order, from an elevated Command Prompt:
 2. [runMeSecond.ps1](WindowsStoreCurruption/runMeSecond.ps1) — clears queued BITS job data, re-registers Windows Update-related DLLs, resets Winsock, and resets BITS jobs.
 3. [runMeLast.ps1](WindowsStoreCurruption/runMeLast.ps1) — renames update cache folders and resets the BITS and Windows Update service security descriptors before restarting services.
 
-**Important:** These three files contain Windows batch commands despite their `.ps1` extensions. They are not PowerShell scripts. Run them with Command Prompt (for example, `cmd.exe /c runMeFirst.ps1`) or rename copies to `.bat` after reviewing them. The final stage overwrites service security descriptors. Back up first, understand the impact, and use only when less invasive repair methods have failed.
+**Important:** These three files contain Windows batch commands despite their `.ps1` extensions. They are not PowerShell scripts. After reviewing them, run them with Command Prompt by using `.bat` copies (for example, `runMeFirst.bat`). The final stage overwrites service security descriptors. Back up first, understand the impact, and use only when less invasive repair methods have failed.
 
 Reference: [Microsoft — Additional resources for Windows Update](https://learn.microsoft.com/en-us/troubleshoot/windows-client/installing-updates-features-roles/additional-resources-for-windows-update).
 
