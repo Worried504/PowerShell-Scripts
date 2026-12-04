@@ -118,6 +118,7 @@ foreach ($Item in $RegistrySettings) {
             -Force `
             -ErrorAction Stop | Out-Null
 
+        Write-Log "Original settings: $(valueExists.Path)\$(valueExists.Name) = $(valueExists.Value) [$(valueExists.Type)]"
         Write-Log "Updated: $($Item.Path)\$($Item.Name) = $($Item.Value) [$($Item.Type)]"
     }
     catch {

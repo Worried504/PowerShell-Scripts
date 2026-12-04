@@ -36,6 +36,9 @@
     Install mixed versions:
     .\WingetDeploy.ps1 -Install 1 -WingetID "Google.Chrome,7zip.7zip" -Version "130.0.6723.59,"
 
+    Check / run upgrades (no WingetID):
+    .\WingetDeploy.ps1 -Update 1
+
     Update latest:
     .\WingetDeploy.ps1 -Update 1 -WingetID "Google.Chrome"
 
@@ -242,11 +245,16 @@ function Invoke-Winget {
 
         "upgrade" {
 
-            if ($PackageVersion) {
-                $TaskDescription = "Updating: $PackageID (Version: $PackageVersion)"
+            if ($PackageID) {
+                if ($PackageVersion) {
+                    $TaskDescription = "Updating: $PackageID (Version: $PackageVersion)"
+                }
+                else {
+                    $TaskDescription = "Updating: $PackageID (Latest available)"
+                }
             }
             else {
-                $TaskDescription = "Updating: $PackageID (Latest available)"
+                $TaskDescription = "Checking / running upgrades (no Package ID specified)"
             }
         }
 
@@ -311,7 +319,7 @@ function Invoke-Winget {
     $script:Results.Add(
         [PSCustomObject]@{
 
-            PackageID = $PackageID
+            PackageID = if ($PackageID) { $PackageID } else { "<All/None>" }
 
             Version = if ($PackageVersion) { $PackageVersion } else { "Latest" }
 
@@ -379,21 +387,39 @@ try {
         }
     }
 
-    # PARSE PACKAGE IDS
+    # PARSE AND VALIDATE PACKAGE IDS
 
     $PackageIDs = @()
 
     if (![string]::IsNullOrWhiteSpace($WingetID)) {
 
-        $PackageIDs = @(
+        $RawIDs = @(
             $WingetID -split ',' |
-                ForEach-Object { $_.Trim() } |
-                Where-Object { ![string]::IsNullOrWhiteSpace($_) } |
-                Select-Object -Unique
+                ForEach-Object { $_.Trim() }
+        )
+
+        if ($RawIDs | Where-Object { [string]::IsNullOrWhiteSpace($_) }) {
+
+            Write-Status "WingetID list contains an empty entry." -Level ERROR
+
+            exit 2
+        }
+
+        $PackageIDs = @(
+            $RawIDs | Select-Object -Unique
         )
     }
 
-    # PARSE PACKAGE VERSIONS
+    # REQUIRE PACKAGE ID UNLESS OPERATION IS LIST OR UPGRADE
+
+    if ($Operation -notin @("list", "upgrade") -and $PackageIDs.Count -eq 0) {
+
+        Write-Status "Package ID is required for $Operation." -Level ERROR
+
+        exit 2
+    }
+
+    # PARSE AND VALIDATE PACKAGE VERSIONS
     # PRESERVE EMPTY ENTRIES FOR MIXED VERSION DEPLOYMENTS
 
     $PackageVersions = @()
@@ -401,14 +427,17 @@ try {
     if ($Operation -in @("install", "upgrade") -and
         ![string]::IsNullOrWhiteSpace($Version)) {
 
+        if ($PackageIDs.Count -eq 0) {
+
+            Write-Status "Cannot specify -Version without -WingetID." -Level ERROR
+
+            exit 2
+        }
+
         $PackageVersions = @(
             $Version -split ',' |
                 ForEach-Object { $_.Trim() }
         )
-
-        # ALLOW A SINGLE VERSION FOR A SINGLE APPLICATION
-
-        # ALLOW MIXED VERSIONS WHEN COUNTS MATCH
 
         if ($PackageVersions.Count -ne $PackageIDs.Count) {
 
@@ -428,27 +457,6 @@ try {
         )
     }
 
-    # VALIDATE PACKAGE IDS
-
-    if ($Operation -ne "list" -and $PackageIDs.Count -eq 0) {
-
-        Write-Status "Package ID is required." -Level ERROR
-
-        exit 2
-    }
-
-    # VALIDATE VERSION ENTRIES
-
-    if ($Operation -in @("install", "upgrade")) {
-
-        if ($PackageVersions.Count -ne $PackageIDs.Count) {
-
-            Write-Status "Version count does not match application count." -Level ERROR
-
-            exit 2
-        }
-    }
-
     # LOCATE WINGET
 
     Find-Winget
@@ -462,23 +470,7 @@ try {
 
     # EXECUTE REQUESTED OPERATION
 
-    if ($Operation -eq "list") {
-
-        if ($PackageIDs.Count -gt 0) {
-
-            foreach ($ID in $PackageIDs) {
-
-                Invoke-Winget `
-                    -Command "list" `
-                    -PackageID $ID
-            }
-        }
-        else {
-
-            Invoke-Winget -Command "list"
-        }
-    }
-    else {
+    if ($PackageIDs.Count -gt 0) {
 
         for ($i = 0; $i -lt $PackageIDs.Count; $i++) {
 
@@ -496,6 +488,10 @@ try {
                 -PackageID $ID `
                 -PackageVersion $PackageVersion
         }
+    }
+    else {
+
+        Invoke-Winget -Command $Operation
     }
 
     # --------------------------------------------------------
